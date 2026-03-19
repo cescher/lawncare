@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lawn Care by Fabian | Lufkin, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #2d5016;
+    --green-mid: #4a7c25;
+    --green-light: #7cb342;
+    --green-pale: #c5e1a5;
+    --green-bg: #f1f8e9;
+    --charcoal: #1a1a1a;
+    --dark-bg: #222;
+    --white: #fff;
+    --gray-100: #f5f5f5;
+    --gray-200: #e0e0e0;
+    --gray-600: #666;
+    --red-accent: #c0392b;
+    --orange-accent: #e67e22;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--charcoal);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--charcoal);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    transition: background 0.3s;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 70px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--white);
+  }
+  .nav-brand svg { width: 40px; height: 40px; }
+  .nav-brand-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    line-height: 1.2;
+  }
+  .nav-brand-text span { color: var(--green-light); }
+  .nav-links { display: flex; gap: 8px; align-items: center; }
+  .nav-links a {
+    color: var(--gray-200); text-decoration: none;
+    padding: 8px 16px; border-radius: 6px;
+    font-weight: 600; font-size: 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--white); background: var(--green-mid);
+  }
+  .nav-cta {
+    background: var(--green-light) !important;
+    color: var(--charcoal) !important;
+    font-weight: 700 !important;
+  }
+  .nav-cta:hover { background: var(--green-mid) !important; color: var(--white) !important; }
+
+  .hamburger {
+    display: none; background: none; border: none;
+    color: var(--white); font-size: 1.5rem; cursor: pointer;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    background: linear-gradient(135deg, var(--charcoal) 0%, #1a2e0a 50%, var(--green-dark) 100%);
+    position: relative; overflow: hidden; padding-top: 70px;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a7c25' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content {
+    max-width: 1200px; margin: 0 auto; padding: 40px 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center; position: relative; z-index: 1;
+  }
+  .hero-text h1 {
+    font-size: 3.2rem; font-weight: 800; color: var(--white);
+    line-height: 1.15; margin-bottom: 8px;
+  }
+  .hero-text h1 span { color: var(--green-light); }
+  .hero-tagline {
+    font-size: 1.15rem; color: var(--green-pale);
+    margin-bottom: 32px; line-height: 1.6;
+  }
+  .hero-badges {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px;
+  }
+  .badge {
+    background: rgba(124,179,66,0.15); border: 1px solid rgba(124,179,66,0.3);
+    color: var(--green-pale); padding: 6px 14px; border-radius: 20px;
+    font-size: 0.85rem; font-weight: 600;
+  }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    padding: 14px 32px; border-radius: 8px; font-weight: 700;
+    font-family: 'Montserrat', sans-serif; font-size: 1rem;
+    text-decoration: none; display: inline-flex; align-items: center;
+    gap: 8px; transition: all 0.3s; border: none; cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--green-light); color: var(--charcoal);
+    box-shadow: 0 4px 15px rgba(124,179,66,0.4);
+  }
+  .btn-primary:hover { background: var(--green-mid); color: var(--white); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 2px solid var(--green-light);
+  }
+  .btn-outline:hover { background: var(--green-light); color: var(--charcoal); }
+
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-card {
+    background: var(--white); border-radius: 20px; padding: 40px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+    transform: rotate(2deg); max-width: 380px; width: 100%;
+  }
+  .hero-card-icon {
+    width: 80px; height: 80px; background: var(--green-bg);
+    border-radius: 16px; display: flex; align-items: center;
+    justify-content: center; margin-bottom: 20px; font-size: 2.5rem;
+  }
+  .hero-card h3 { font-size: 1.3rem; margin-bottom: 8px; color: var(--green-dark); }
+  .hero-card p { color: var(--gray-600); line-height: 1.6; font-size: 0.95rem; }
+  .hero-card-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;
+  }
+  .stat-box {
+    background: var(--green-bg); border-radius: 10px; padding: 12px; text-align: center;
+  }
+  .stat-box .num { font-family: 'Montserrat',sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--green-dark); }
+  .stat-box .label { font-size: 0.75rem; color: var(--gray-600); margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 80px 24px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px;
+    color: var(--green-mid); margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 2.2rem; font-weight: 800; margin-bottom: 16px;
+    color: var(--charcoal);
+  }
+  .section-subtitle {
+    font-size: 1.05rem; color: var(--gray-600); max-width: 600px;
+    line-height: 1.7; margin-bottom: 48px;
+  }
+
+  /* SERVICES GRID (HOME) */
+  .services-preview {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 16px; padding: 32px; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; background: var(--green-light); transform: scaleX(0);
+    transition: transform 0.3s; transform-origin: left;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 56px; height: 56px; background: var(--green-bg);
+    border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.5rem; margin-bottom: 16px;
+  }
+  .service-card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .service-card p { color: var(--gray-600); font-size: 0.9rem; line-height: 1.6; }
+
+  /* WHY US */
+  .why-section { background: var(--green-bg); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+  }
+  .why-item { text-align: center; padding: 24px; }
+  .why-icon {
+    width: 64px; height: 64px; background: var(--white);
+    border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; margin: 0 auto 16px; font-size: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  }
+  .why-item h3 { font-size: 1rem; margin-bottom: 6px; }
+  .why-item p { color: var(--gray-600); font-size: 0.9rem; line-height: 1.5; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+    padding: 60px 24px; text-align: center; color: var(--white);
+  }
+  .cta-banner h2 { font-size: 2rem; margin-bottom: 12px; }
+  .cta-banner p { font-size: 1.1rem; color: var(--green-pale); margin-bottom: 24px; }
+  .btn-white {
+    background: var(--white); color: var(--green-dark);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover { background: var(--green-pale); transform: translateY(-2px); }
+
+  /* SERVICES PAGE */
+  .services-page { padding-top: 120px; }
+  .services-full-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+  }
+  .service-full-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 20px; padding: 40px; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-full-card:hover { transform: translateY(-4px); box-shadow: 0 15px 50px rgba(0,0,0,0.1); }
+  .service-full-card .service-icon { width: 64px; height: 64px; font-size: 1.8rem; margin-bottom: 20px; }
+  .service-full-card h3 { font-size: 1.3rem; margin-bottom: 12px; color: var(--green-dark); }
+  .service-full-card p { color: var(--gray-600); line-height: 1.7; margin-bottom: 16px; }
+  .service-features { list-style: none; padding: 0; }
+  .service-features li {
+    padding: 6px 0; color: var(--gray-600); font-size: 0.9rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service-features li::before { content: '✓'; color: var(--green-mid); font-weight: 700; }
+
+  /* CONTACT PAGE */
+  .contact-page { padding-top: 120px; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    align-items: start;
+  }
+  .contact-info-card {
+    background: linear-gradient(135deg, var(--charcoal), #1a2e0a);
+    border-radius: 20px; padding: 40px; color: var(--white);
+  }
+  .contact-info-card h3 { font-size: 1.5rem; margin-bottom: 24px; }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-item-icon {
+    width: 48px; height: 48px; background: rgba(124,179,66,0.2);
+    border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+  }
+  .contact-item-text .label { font-size: 0.8rem; color: var(--green-pale); margin-bottom: 4px; }
+  .contact-item-text .value { font-weight: 600; font-size: 1.05rem; }
+  .contact-item-text a { color: var(--white); text-decoration: none; }
+  .contact-item-text a:hover { color: var(--green-light); }
+
+  .contact-form-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 20px; padding: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+  }
+  .contact-form-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+  .contact-form-card > p { color: var(--gray-600); margin-bottom: 24px; font-size: 0.95rem; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-weight: 600; font-size: 0.85rem;
+    margin-bottom: 6px; color: var(--charcoal);
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px; border: 2px solid var(--gray-200);
+    border-radius: 10px; font-family: 'Open Sans', sans-serif;
+    font-size: 0.95rem; transition: border-color 0.2s;
+    background: var(--white);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--green-light);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .btn-submit {
+    width: 100%; background: var(--green-mid); color: var(--white);
+    padding: 14px; border: none; border-radius: 10px; font-weight: 700;
+    font-family: 'Montserrat', sans-serif; font-size: 1rem;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .btn-submit:hover { background: var(--green-dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal); color: var(--gray-200);
+    padding: 48px 24px 24px; text-align: center;
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-brand { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--white); margin-bottom: 8px; }
+  .footer-brand span { color: var(--green-light); }
+  footer p { font-size: 0.85rem; color: var(--gray-600); margin-bottom: 4px; }
+  .footer-divider { border: none; border-top: 1px solid #333; margin: 24px 0 16px; }
+  .footer-copy { font-size: 0.8rem; color: #555; }
+
+  /* PAGE HIDE/SHOW */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+    .hero-text h1 { font-size: 2.2rem; }
+    .hero-buttons { justify-content: center; }
+    .hero-badges { justify-content: center; }
+    .hero-card { transform: rotate(0); }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: 70px; left: 0; right: 0;
+      background: var(--charcoal); padding: 16px; gap: 4px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .hamburger { display: block; }
+    .section-title { font-size: 1.7rem; }
+  }
+
+  /* SMOOTH TRANSITIONS */
+  .fade-in { animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand" onclick="showPage('home')">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="40" height="40" rx="10" fill="#4a7c25"/>
+        <path d="M10 28 L16 18 L20 22 L26 14 L30 28Z" fill="#7cb342" opacity="0.7"/>
+        <path d="M8 26 Q20 16 32 26" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="20" y1="12" x2="20" y2="24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <path d="M20 12 Q24 10 22 14" stroke="#7cb342" stroke-width="1.5" fill="#7cb342"/>
+      </svg>
+      <div class="nav-brand-text">LAWN CARE<br><span>by Fabian</span></div>
+    </a>
+    <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+      <a href="#" onclick="showPage('services')" id="nav-services">Services</a>
+      <a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a>
+      <a href="tel:9368991144" class="nav-cta">&#9742; Call Now</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text fade-in">
+        <div class="hero-badges">
+          <span class="badge">&#9733; Lufkin, TX</span>
+          <span class="badge">&#10003; Free Estimates</span>
+        </div>
+        <h1>Your Yard,<br><span>Our Passion.</span></h1>
+        <p class="hero-tagline">Professional lawn care and property maintenance serving Lufkin and surrounding areas. From weekly mowing to full property clean-ups, we keep your outdoor spaces looking their best.</p>
+        <div class="hero-buttons">
+          <a href="tel:9368991144" class="btn btn-primary">&#9742; (936) 899-1144</a>
+          <a href="#" class="btn btn-outline" onclick="showPage('contact')">Get Free Estimate</a>
+        </div>
+      </div>
+      <div class="hero-visual fade-in">
+        <div class="hero-card">
+          <div class="hero-card-icon">&#127793;</div>
+          <h3>Complete Lawn Care</h3>
+          <p>We handle everything from routine mowing to full property transformations so you can enjoy your yard without the work.</p>
+          <div class="hero-card-stats">
+            <div class="stat-box"><div class="num">7</div><div class="label">Services</div></div>
+            <div class="stat-box"><div class="num">Free</div><div class="label">Estimates</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section>
+    <div class="section-inner">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-subtitle">From regular maintenance to one-time cleanups, we've got your property covered.</p>
+      <div class="services-preview">
+        <div class="service-card">
+          <div class="service-icon">&#127807;</div>
+          <h3>Mowing, Weeding & Edging</h3>
+          <p>Keep your lawn crisp and clean with professional mowing, precise edging, and thorough weed control.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#127810;</div>
+          <h3>Leaf Removal</h3>
+          <p>Seasonal leaf cleanup to keep your yard looking neat and your lawn healthy year-round.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#127811;</div>
+          <h3>Flower Beds</h3>
+          <p>Beautiful flower bed installation, maintenance, and seasonal refreshes to boost your curb appeal.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128166;</div>
+          <h3>Pressure Washing</h3>
+          <p>Restore driveways, sidewalks, patios, and siding to like-new condition with professional pressure washing.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128739;</div>
+          <h3>Property Clean Up</h3>
+          <p>Complete property cleanups for overgrown lots, move-in/move-out prep, and seasonal refreshes.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">&#128666;</div>
+          <h3>Junk Removal & Haul Offs</h3>
+          <p>We haul away debris, old furniture, brush, and junk so your property stays clean and clutter-free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-section">
+    <div class="section-inner">
+      <div class="section-label" style="text-align:center">Why Choose Us</div>
+      <h2 class="section-title" style="text-align:center">The Fabian Difference</h2>
+      <p class="section-subtitle" style="text-align:center; margin: 0 auto 48px;">Reliable, affordable, and local. We treat your property like our own.</p>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon">&#128176;</div>
+          <h3>Free Estimates</h3>
+          <p>No surprises. Get an honest quote before any work begins.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">&#128205;</div>
+          <h3>Locally Owned</h3>
+          <p>Proudly serving Lufkin and surrounding areas in East Texas.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">&#9203;</div>
+          <h3>Reliable & On Time</h3>
+          <p>We show up when we say we will and get the job done right.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">&#11088;</div>
+          <h3>Quality Results</h3>
+          <p>Attention to detail on every job, big or small.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <h2>Ready for a Better-Looking Yard?</h2>
+    <p>Call today for a free estimate — no obligation, no hassle.</p>
+    <a href="tel:9368991144" class="btn btn-white">&#9742; (936) 899-1144</a>
+  </section>
+</div>
+
+<!-- ==================== SERVICES PAGE ==================== -->
+<div class="page" id="page-services">
+  <section class="services-page">
+    <div class="section-inner">
+      <div class="section-label">Our Services</div>
+      <h2 class="section-title">Everything Your Property Needs</h2>
+      <p class="section-subtitle">We offer a full range of lawn care and property maintenance services for residential and commercial properties in the Lufkin area.</p>
+
+      <div class="services-full-grid">
+        <div class="service-full-card">
+          <div class="service-icon">&#127807;</div>
+          <h3>Mowing, Weeding & Edging</h3>
+          <p>Professional lawn maintenance to keep your yard looking sharp week after week.</p>
+          <ul class="service-features">
+            <li>Weekly or bi-weekly mowing schedules</li>
+            <li>Clean, precise edging along walks and drives</li>
+            <li>Weed removal from beds and borders</li>
+            <li>Grass clipping cleanup included</li>
+          </ul>
+        </div>
+
+        <div class="service-full-card">
+          <div class="service-icon">&#127810;</div>
+          <h3>Leaf Removal</h3>
+          <p>Keep your yard clear and your lawn healthy during fall and beyond.</p>
+          <ul class="service-features">
+            <li>Full-yard leaf blowing and collection</li>
+            <li>Gutter and bed clearing</li>
+            <li>Mulching or haul-away options</li>
+            <li>Seasonal packages available</li>
+          </ul>
+        </div>
+
+        <div class="service-full-card">
+          <div class="service-icon">&#127811;</div>
+          <h3>Flower Beds</h3>
+          <p>Add color and curb appeal with professionally maintained flower beds.</p>
+          <ul class="service-features">
+            <li>New bed installation and design</li>
+            <li>Mulch and soil refreshing</li>
+            <li>Seasonal planting and rotations</li>
+            <li>Weed prevention and maintenance</li>
+          </ul>
+        </div>
+
+        <div class="service-full-card">
+          <div class="service-icon">&#128166;</div>
+          <h3>Pressure Washing</h3>
+          <p>Blast away dirt, mold, and grime to restore your property's exterior.</p>
+          <ul class="service-features">
+            <li>Driveways, sidewalks, and patios</li>
+            <li>House siding and fences</li>
+            <li>Deck and porch cleaning</li>
+            <li>Commercial properties welcome</li>
+          </ul>
+        </div>
+
+        <div class="service-full-card">
+          <div class="service-icon">&#128739;</div>
+          <h3>Property Clean Up</h3>
+          <p>Full-service property cleanups for any situation.</p>
+          <ul class="service-features">
+            <li>Overgrown lot clearing</li>
+            <li>Move-in / move-out preparation</li>
+            <li>Storm damage cleanup</li>
+            <li>Brush and debris removal</li>
+          </ul>
+        </div>
+
+        <div class="service-full-card">
+          <div class="service-icon">&#128666;</div>
+          <h3>Junk Removal & Haul Offs</h3>
+          <p>We'll take away whatever you don't need — quickly and affordably.</p>
+          <ul class="service-features">
+            <li>Old furniture and appliances</li>
+            <li>Yard waste and brush piles</li>
+            <li>Construction debris</li>
+            <li>General junk and clutter</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <h2>Not Sure What You Need?</h2>
+    <p>Give us a call and we'll come out for a free estimate — we'll figure it out together.</p>
+    <a href="tel:9368991144" class="btn btn-white">&#9742; (936) 899-1144</a>
+  </section>
+</div>
+
+<!-- ==================== CONTACT PAGE ==================== -->
+<div class="page" id="page-contact">
+  <section class="contact-page">
+    <div class="section-inner">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-subtitle">Ready for a free estimate? Have a question? Reach out — we'd love to hear from you.</p>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <h3>Contact Information</h3>
+          <div class="contact-item">
+            <div class="contact-item-icon">&#128100;</div>
+            <div class="contact-item-text">
+              <div class="label">Owner</div>
+              <div class="value">Fabian Plascencia</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">&#9742;</div>
+            <div class="contact-item-text">
+              <div class="label">Phone</div>
+              <div class="value"><a href="tel:9368991144">(936) 899-1144</a></div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">&#128205;</div>
+            <div class="contact-item-text">
+              <div class="label">Service Area</div>
+              <div class="value">Lufkin & Surrounding Areas</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">&#128338;</div>
+            <div class="contact-item-text">
+              <div class="label">Hours</div>
+              <div class="value">Mon–Sat: 7AM – 7PM</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 32px; padding: 20px; background: rgba(124,179,66,0.15); border-radius: 12px;">
+            <p style="font-size: 0.95rem; font-weight: 600; color: var(--green-light); margin-bottom: 4px;">&#9733; Free Estimates</p>
+            <p style="font-size: 0.85rem; color: var(--green-pale);">Call or fill out the form and we'll get back to you as soon as possible with a no-obligation quote.</p>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3>Request a Free Estimate</h3>
+          <p>Fill out the form below and we'll get back to you shortly.</p>
+          <form onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="John" required>
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Smith" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" placeholder="(936) 555-0123" required>
+              </div>
+              <div class="form-group">
+                <label>Email (optional)</label>
+                <input type="email" placeholder="john@example.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Service Needed</label>
+              <select required>
+                <option value="">Select a service...</option>
+                <option>Mowing, Weeding & Edging</option>
+                <option>Leaf Removal</option>
+                <option>Flower Beds</option>
+                <option>Pressure Washing</option>
+                <option>Property Clean Up</option>
+                <option>Junk Removal / Haul Off</option>
+                <option>Multiple Services</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Property Address</label>
+              <input type="text" placeholder="123 Main St, Lufkin, TX">
+            </div>
+            <div class="form-group">
+              <label>Tell Us More</label>
+              <textarea placeholder="Describe what you need done..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send Request &#8594;</button>
+          </form>
+          <div id="formSuccess" style="display:none; text-align:center; padding:32px;">
+            <div style="font-size:3rem; margin-bottom:12px;">&#9989;</div>
+            <h3 style="color: var(--green-dark); margin-bottom:8px;">Request Sent!</h3>
+            <p style="color: var(--gray-600);">Thanks! Fabian will get back to you shortly with your free estimate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">LAWN CARE <span>by Fabian</span></div>
+    <p>Fabian Plascencia &middot; Lufkin & Surrounding Areas</p>
+    <p><a href="tel:9368991144" style="color: var(--green-light); text-decoration: none;">(936) 899-1144</a></p>
+    <hr class="footer-divider">
+    <p class="footer-copy">&copy; 2026 Lawn Care by Fabian. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a:not(.nav-cta)').forEach(a => a.classList.remove('active'));
+  document.getElementById('nav-' + page).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  e.target.style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
